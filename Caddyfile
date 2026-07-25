@@ -1,0 +1,10 @@
+:80 {
+    root * /app/web
+    php_server
+
+    log {
+       output stdout
+       format console
+       level INFO
+    }
+}
