@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:$POSTGRES_TAG
+    container_name: "${PROJECT_NAME}_postgres"
+    stop_grace_period: 30s
+    environment:
+      POSTGRES_PASSWORD: $DB_PASSWORD
+      POSTGRES_DB: $DB_NAME
+      POSTGRES_USER: $DB_USER
+      POSTGRES_DB_EXTENSIONS: pg_trgm
+  drupal:
+    container_name: "${PROJECT_NAME}_drupal"
+    build:
+      context: .
+    ports:
+    - "${PROJECT_PORT}:80"
+    environment:
+      SERVER_ROOT: /app/web
+      SERVER_NAME: ":80"
+      CADDY_SERVER_EXTRA_DIRECTIVES: |
+        log {
+          output stdout
+          format console
+          level INFO
+        }
+    volumes:
+      - ./web/sites/default/files:/app/web/sites/default/files
+    depends_on:
+      - postgres
+
+volumes:
+  files:
