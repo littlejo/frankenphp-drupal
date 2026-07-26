@@ -1,4 +1,4 @@
-FROM dunglas/frankenphp:1.12-php8.5 AS init
+FROM dunglas/frankenphp:1.12-php8.5 AS base
 
 RUN install-php-extensions \
     pdo_pgsql \
@@ -7,20 +7,16 @@ RUN install-php-extensions \
     opcache \
     zip
 
+FROM base AS build-base
+
 COPY --from=composer /usr/bin/composer /usr/bin/composer
+
+FROM build-base AS init
 
 RUN composer create-project drupal/recommended-project /app-init
 
-FROM dunglas/frankenphp:1.12-php8.5 AS build
+FROM build-base AS build
 
-RUN install-php-extensions \
-    pdo_pgsql \
-    gd \
-    intl \
-    opcache \
-    zip
-
-COPY --from=composer /usr/bin/composer /usr/bin/composer
 COPY --from=init /app-init/composer.json /app
 COPY --from=init /app-init/composer.lock /app
 
@@ -31,16 +27,9 @@ RUN composer install \
     --optimize-autoloader \
     --no-interaction
 
-FROM dunglas/frankenphp:1.12-php8.5
+FROM base AS runtime
 
 WORKDIR /app
-
-RUN install-php-extensions \
-    pdo_pgsql \
-    gd \
-    intl \
-    opcache \
-    zip
 
 COPY --from=build /app /app
 COPY Caddyfile /etc/frankenphp/Caddyfile
