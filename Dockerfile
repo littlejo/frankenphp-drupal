@@ -7,6 +7,8 @@ RUN install-php-extensions \
     opcache \
     zip
 
+WORKDIR /app
+
 FROM base AS build-base
 
 COPY --from=composer /usr/bin/composer /usr/bin/composer
@@ -20,8 +22,6 @@ FROM build-base AS build
 COPY --from=init /app-init/composer.json /app
 COPY --from=init /app-init/composer.lock /app
 
-WORKDIR /app
-
 RUN composer install \
     --no-dev \
     --optimize-autoloader \
@@ -29,7 +29,4 @@ RUN composer install \
 
 FROM base AS runtime
 
-WORKDIR /app
-
 COPY --from=build /app /app
-COPY Caddyfile /etc/frankenphp/Caddyfile

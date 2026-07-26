@@ -15,7 +15,14 @@ services:
     ports:
     - "${PROJECT_PORT}:80"
     environment:
-      FRANKENPHP_DOCUMENT_ROOT: /app/web
+      SERVER_ROOT: /app/web
+      SERVER_NAME: ":80"
+      CADDY_SERVER_EXTRA_DIRECTIVES: |
+        log {
+          output stdout
+          format console
+          level INFO
+        }
     volumes:
       - ./web/sites/default/files:/app/web/sites/default/files
     depends_on:
