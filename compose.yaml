@@ -1,14 +1,13 @@
 services:
-  mariadb:
-    image: wodby/mariadb:$MARIADB_TAG
-    container_name: "${PROJECT_NAME}_mariadb"
+  postgres:
+    image: postgres:$POSTGRES_TAG
+    container_name: "${PROJECT_NAME}_postgres"
     stop_grace_period: 30s
     environment:
-      MYSQL_ROOT_PASSWORD: $DB_ROOT_PASSWORD
-      MYSQL_DATABASE: $DB_NAME
-      MYSQL_USER: $DB_USER
-      MYSQL_PASSWORD: $DB_PASSWORD
-      MYSQL_TRANSACTION_ISOLATION: READ-COMMITTED
+      POSTGRES_PASSWORD: $DB_PASSWORD
+      POSTGRES_DB: $DB_NAME
+      POSTGRES_USER: $DB_USER
+      POSTGRES_DB_EXTENSIONS: pg_trgm
   drupal:
     container_name: "${PROJECT_NAME}_drupal"
     build:
@@ -20,7 +19,7 @@ services:
     volumes:
       - ./web/sites/default/files:/app/web/sites/default/files
     depends_on:
-      - mariadb
+      - postgres
 
 volumes:
   files:

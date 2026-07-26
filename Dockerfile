@@ -1,7 +1,7 @@
 FROM dunglas/frankenphp:1.12-php8.5 AS init
 
 RUN install-php-extensions \
-    pdo_mysql \
+    pdo_pgsql \
     gd \
     intl \
     opcache \
@@ -14,7 +14,7 @@ RUN composer create-project drupal/recommended-project /app-init
 FROM dunglas/frankenphp:1.12-php8.5 AS build
 
 RUN install-php-extensions \
-    pdo_mysql \
+    pdo_pgsql \
     gd \
     intl \
     opcache \
@@ -36,7 +36,7 @@ FROM dunglas/frankenphp:1.12-php8.5
 WORKDIR /app
 
 RUN install-php-extensions \
-    pdo_mysql \
+    pdo_pgsql \
     gd \
     intl \
     opcache \
