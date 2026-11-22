@@ -1,0 +1,25 @@
+[tasks.env]
+description = "Crée le fichier .env à partir de .env.example (s'il n'existe pas)"
+run = "test -f .env || cp .env.example .env"
+
+[tasks.build]
+description = "Construit l'image Drupal + FrankenPHP"
+depends = ["env"]
+run = "docker compose build"
+
+[tasks.up]
+description = "Démarre Drupal et PostgreSQL (http://localhost:8000)"
+depends = ["env"]
+run = "docker compose up -d"
+
+[tasks.logs]
+description = "Suit les logs de FrankenPHP"
+run = "docker compose logs -f drupal"
+
+[tasks.shell]
+description = "Ouvre un shell dans le container Drupal"
+run = "docker compose exec drupal bash"
+
+[tasks.down]
+description = "Arrête et supprime les containers (la base est perdue)"
+run = "docker compose down -v"

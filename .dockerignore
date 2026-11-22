@@ -1,0 +1,9 @@
+.git
+.github
+.env
+.env.example
+compose.yaml
+mise.toml
+README.md
+renovate.json
+web/sites/default/files
