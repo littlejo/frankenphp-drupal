@@ -1,4 +1,4 @@
-FROM dunglas/frankenphp:1.12-php8.5 AS base
+FROM dunglas/frankenphp:1.14-php8.5 AS base
 
 RUN install-php-extensions \
     pdo_pgsql \
